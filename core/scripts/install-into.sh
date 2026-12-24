@@ -10,7 +10,7 @@
 #   sh core/scripts/install-into.sh --target /path/to/project --pack core --link
 set -e
 
-KIT_ROOT="$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)"
+KIT_ROOT="$(CDPATH='' cd -- "$(dirname "$0")/../.." && pwd)"
 TARGET=""
 PACK=""
 FORCE=0
@@ -35,7 +35,7 @@ while [ $# -gt 0 ]; do
 done
 
 [ -n "$TARGET" ] && [ -n "$PACK" ] || usage
-TARGET="$(CDPATH= cd -- "$TARGET" && pwd)"
+TARGET="$(CDPATH='' cd -- "$TARGET" && pwd)"
 
 case "$PACK" in
   core) SRC="$KIT_ROOT/core" ;;

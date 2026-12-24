@@ -4,6 +4,16 @@ All notable changes to this kit will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- `core/scripts/bootstrap-into.sh`: writes a pre-filled `BOOTSTRAP.md` into a target project (it detects mode, name, kind, runtime commands, existing instruction files, installed packs and top-level dirs). `--pack` installs packs first and `--run` launches `claude`
+
+### Changed
+
+- `bootstrap/bootstrap-cursor-claude.md` now supports existing projects: step 0 completes and confirms the brief, and real `CLAUDE.md` / `.cursorrules` are merged into `AGENTS.md`. It uses the kit's `link.sh` instead of an inline copy. Merged the duplicated layout, forbidden and verify sections
+
 ## [1.0.0] - 2026-10-14
 
 ### Added

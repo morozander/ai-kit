@@ -18,7 +18,7 @@ This kit does **not** adopt that layout for portable packs. Install always write
 ## Layers
 
 ```
-bootstrap/     → greenfield paste prompt
+bootstrap/     → scaffold prompt (pre-filled by core/scripts/bootstrap-into.sh)
 core/          → git, debug, and observation skills (pack source tree)
 packs/*        → optional bundles (pack.yaml), including workflow-lapa for the feature loop
 templates/*    → empty stubs for new repos

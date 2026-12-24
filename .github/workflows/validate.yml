@@ -56,29 +56,30 @@ jobs:
 
       - name: Validate markdown links in skills
         run: |
-          errors=0
+          broken=$(mktemp)
           for skill_file in core/skills/*/SKILL.md packs/*/skills/*/SKILL.md; do
             [ -f "$skill_file" ] || continue
             skill_dir=$(dirname "$skill_file")
-            
+
             # Extract relative links (not http/https, not anchors, not .agents paths)
             grep -oE '\]\([^)]+\)' "$skill_file" 2>/dev/null | sed 's/\](//' | sed 's/)$//' | while read -r target; do
               case "$target" in
-                http://*|https://*|#*|.agents/*|"") continue ;;
+                http://*|https://*|\#*|.agents/*|"") continue ;;
               esac
               # Only check if it looks like a file path
               case "$target" in
                 *.*|*/*)
                   resolved="$skill_dir/$target"
                   if [ ! -f "$resolved" ] && [ ! -d "$resolved" ]; then
-                    echo "Broken link in $skill_file: $target"
-                    errors=$((errors + 1))
+                    echo "Broken link in $skill_file: $target" | tee -a "$broken"
                   fi
                   ;;
               esac
             done
           done
-          
+
+          # The while loop runs in a subshell, so count via the file
+          errors=$(wc -l < "$broken")
           if [ "$errors" -gt 0 ]; then
             echo "Found $errors broken links"
             exit 1
