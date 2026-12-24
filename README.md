@@ -7,7 +7,7 @@ Portable Cursor + Claude Code kit: reusable skills, agents, commands, scripts, a
 | Path | Purpose |
 |------|---------|
 | [AGENTS.md](AGENTS.md) | Kit maintenance instructions (edit this only for root context) |
-| [bootstrap/bootstrap-cursor-claude.md](bootstrap/bootstrap-cursor-claude.md) | Paste into an agent in an empty folder to scaffold a project |
+| [bootstrap/bootstrap-cursor-claude.md](bootstrap/bootstrap-cursor-claude.md) | Agent prompt that scaffolds the AI tooling layout; `bootstrap-into.sh` pre-fills it |
 | [core/](core/) | Shared git, debug, observation, and workflow skills, plus git slash commands |
 | [packs/workflow-lapa/](packs/workflow-lapa/README.md) | Feature loop: `/feature-dev` (grill spec → `docs/specs/` → plan → verify → TDD → review) |
 | [packs/software-frontend/](packs/software-frontend/README.md) | React-oriented skills and agents |
@@ -45,13 +45,22 @@ Some packs depend on `core` for shared skills (grilling, tdd, domain-modeling, c
 
 Target projects keep **`.agents/skills/`**, **`.agents/agents/`**, **`.agents/commands/`** as source of truth (Cursor loads `.agents/skills/` natively; Claude adapters under `.claude/`), not Shield's `.claude/`-canonical layout.
 
-## New empty project
+## Bootstrap a project
 
-1. Fill the brief in `bootstrap/bootstrap-cursor-claude.md`.
-2. Paste the whole file to an agent in an empty folder.
-3. Optionally install packs with `install-into.sh`.
+From the kit root, write a pre-filled `BOOTSTRAP.md` into a new or existing project:
 
-For a working example of the result, see `templates/markdown-coach/` or `templates/software-app/`.
+```bash
+sh core/scripts/bootstrap-into.sh --target /path/to/project
+sh core/scripts/bootstrap-into.sh --target /path/to/project --pack core,sdd --run
+```
+
+The script detects the mode (greenfield or existing), project name, kind, runtime commands (package manager scripts, Makefile, uv/poetry, cargo, go), existing instruction files (`CLAUDE.md`, `.cursorrules`, `.cursor/rules/*.mdc`, …), installed pack content, and top-level dirs. Anything it can't detect is marked `TODO(agent)`. The agent fills those in from the repo and confirms the brief with you before it writes anything. In existing projects it merges a real `CLAUDE.md` / `.cursorrules` into `AGENTS.md` and turns them into symlinks.
+
+- `--pack` installs packs first via `install-into.sh` (`core` goes first).
+- `--run` starts `claude` in the target with the prompt. Without it, open the target and say *"Read BOOTSTRAP.md and execute it."*
+- `--name` overrides the detected name; `--force` overwrites an existing `BOOTSTRAP.md`.
+
+Manual fallback: fill the brief in `bootstrap/bootstrap-cursor-claude.md` and paste the whole file to an agent. For a working example of the result, see `templates/markdown-coach/` or `templates/software-app/`.
 
 ## Validation
 

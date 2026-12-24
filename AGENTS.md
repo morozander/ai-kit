@@ -19,7 +19,7 @@ You maintain this kit. Prefer small, focused changes. Do not invent product stac
 AGENTS.md                         ← this file (master)
 CHANGELOG.md                      ← version history
 bootstrap/
-  bootstrap-cursor-claude.md      ← paste into an empty folder to scaffold
+  bootstrap-cursor-claude.md      ← agent prompt; bootstrap-into.sh pre-fills it into a project
 core/
   skills/                         ← shared workflow skills
     git-workflow/
@@ -34,6 +34,7 @@ core/
     code-review/
   commands/                       ← git slash commands
   scripts/
+    bootstrap-into.sh
     install-into.sh
     link.sh
     validate-pack.sh
@@ -63,8 +64,8 @@ docs/
 
 1. Shared software workflow pieces live under `core/`.
 2. Domain or stack bundles live under `packs/<name>/` with a `pack.yaml`.
-3. Greenfield projects: paste `bootstrap/bootstrap-cursor-claude.md` (filled brief) into an empty folder agent session.
-4. Existing projects: `sh core/scripts/install-into.sh --target <path> --pack <name>`.
+3. New or existing projects: `sh core/scripts/bootstrap-into.sh --target <path> [--pack core,...] [--run]` writes a pre-filled `BOOTSTRAP.md` into the target (fallback: fill and paste `bootstrap/bootstrap-cursor-claude.md` by hand). Keep the `<!-- INTRO -->` / `<!-- BRIEF -->` markers in that file; the script replaces those blocks.
+4. Add packs to a project only: `sh core/scripts/install-into.sh --target <path> --pack <name>`.
 5. Target projects use `.agents/skills/`, `.agents/agents/`, `.agents/commands/` as source of truth; recreate IDE adapters with the project's `.agents/scripts/link.sh` (or the kit linker after install).
 6. Validate changes with `sh core/scripts/validate-pack.sh`.
 
