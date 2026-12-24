@@ -12,7 +12,7 @@
 #   --force          Overwrite an existing BOOTSTRAP.md
 set -e
 
-KIT_ROOT="$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)"
+KIT_ROOT="$(CDPATH='' cd -- "$(dirname "$0")/../.." && pwd)"
 SRC_DOC="$KIT_ROOT/bootstrap/bootstrap-cursor-claude.md"
 TARGET=""
 NAME=""
@@ -42,7 +42,7 @@ done
 [ -n "$TARGET" ] || usage
 [ -f "$SRC_DOC" ] || { echo "Missing $SRC_DOC" >&2; exit 1; }
 mkdir -p "$TARGET"
-TARGET="$(CDPATH= cd -- "$TARGET" && pwd)"
+TARGET="$(CDPATH='' cd -- "$TARGET" && pwd)"
 OUT="$TARGET/BOOTSTRAP.md"
 
 if [ "$TARGET" = "$KIT_ROOT" ]; then
@@ -180,7 +180,7 @@ if [ -f "$TARGET/go.mod" ]; then
 fi
 if [ -f "$TARGET/Makefile" ]; then
   for t in install dev run build test lint check fmt format; do
-    if grep -Eq "^$t[[:space:]]*:" "$TARGET/Makefile"; then
+    if grep -Eq "^${t}[[:space:]]*:" "$TARGET/Makefile"; then
       add_rt "$t: make $t"
     fi
   done

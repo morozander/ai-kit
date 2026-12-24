@@ -3,7 +3,7 @@
 # Install this file as <project>/.agents/scripts/link.sh then run: sh .agents/scripts/link.sh
 # Optional env: SKILLS AGENTS COMMANDS (space/newline-separated). Else discover dirs.
 set -e
-ROOT="$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)"
+ROOT="$(CDPATH='' cd -- "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 
 discover() {

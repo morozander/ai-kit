@@ -5,7 +5,7 @@
 #   sh core/scripts/validate-pack.sh --pack core            # validate one pack
 set -e
 
-KIT_ROOT="$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)"
+KIT_ROOT="$(CDPATH='' cd -- "$(dirname "$0")/../.." && pwd)"
 PACK=""
 ERROR_FILE=$(mktemp)
 WARN_FILE=$(mktemp)
